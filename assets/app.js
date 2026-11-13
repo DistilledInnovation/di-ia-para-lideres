@@ -1,6 +1,6 @@
 /* Gestión de la innovación con IA · Distilled Innovation — lógica del curso */
 (function () {
-  const GH = 'https://github.com/DistilledInnovation/di-gestion-innovacion-ia';
+  const GH = 'https://github.com/DistilledInnovation/di-ia-para-lideres';
   const ghUrl = p => !p ? GH : (p.endsWith('.md') || p.includes('.') ? `${GH}/blob/main/${p}` : `${GH}/tree/main/${p}`);
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -11,36 +11,30 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('di.' + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem('di.' + k, JSON.stringify(v)) };
 
-  /* ---------- Loop data (shared with scenes.js) ---------- */
-  window.DI_STAGES = [
-    { k: 'explorar', n: 1, t: 'Explorar', q: '¿Qué está cambiando a nuestro alrededor?', c: '#00FFCC', hex: 0x00FFCC, m: 'm3', out: 'Señales verificadas en un radar' },
-    { k: 'enfocar', n: 2, t: 'Enfocar', q: '¿Qué reto vale la pena resolver?', c: '#469DE6', hex: 0x469DE6, m: 'm4', out: 'Un reto encuadrado' },
-    { k: 'crear', n: 3, t: 'Crear', q: '¿Qué respuesta podemos diseñar?', c: '#FECB28', hex: 0xFECB28, m: 'm5', out: 'Un concepto con supuestos' },
-    { k: 'validar', n: 4, t: 'Validar y decidir', q: '¿Qué aprendimos y qué hacemos ahora?', c: '#BCF8FF', hex: 0xBCF8FF, m: 'm6', out: 'Evidencia y una decisión' }
+  /* ---------- Datos compartidos con scenes.js ---------- */
+  window.DI_CAPS = [
+    { k: 'investigar', t: 'Investigar y sintetizar', ic: 'book-open', d: 'Lee por ti informes, contratos y propuestas, y te devuelve lo esencial, los vacíos y las preguntas que deberías hacer.', ex: 'Un informe de 40 páginas en un resumen de una página antes del comité.', p: 'cap-investigar', c: '#00FFCC' },
+    { k: 'analizar', t: 'Analizar datos', ic: 'chart-column', d: 'Encuentra tendencias, variaciones y datos raros en tablas que le compartes, y te propone cómo presentarlos.', ex: 'Las ventas del trimestre por región: qué cambió y qué preocupa.', p: 'cap-analizar', c: '#469DE6' },
+    { k: 'comunicar', t: 'Redactar y comunicar', ic: 'pen-tool', d: 'Escribe borradores por audiencia y te avisa qué podría malinterpretarse.', ex: 'El anuncio de un cambio difícil, en dos versiones.', p: 'cap-comunicar', c: '#FECB28' },
+    { k: 'pensar', t: 'Pensar con un sparring', ic: 'brain-circuit', d: 'Discute tus ideas, te da el mejor argumento en contra y las opciones que no estás viendo.', ex: 'Probar una idea estratégica antes de llevarla a la junta.', p: 'cap-pensar', c: '#BCF8FF' },
+    { k: 'automatizar', t: 'Automatizar con agentes', ic: 'bot', d: 'Ejecuta tareas repetitivas de varios pasos con supervisión humana en los puntos críticos.', ex: 'El informe semanal que hoy arma alguien a mano cada lunes.', p: 'cap-automatizar', c: '#00FFCC' },
+    { k: 'crear', t: 'Crear prototipos', ic: 'sparkles', d: 'Convierte una idea en algo que se puede mostrar en minutos: una página, un guion, una maqueta.', ex: 'Una propuesta de servicio nuevo para mostrar a 5 clientes esta semana.', p: 'cap-crear', c: '#FECB28' }
   ];
-  window.DI_LOOP = [
-    { n: '0', e: 'explorar', t: 'Contexto', d: 'Ficha de contexto y lectura de cómo creas, entregas y capturas valor.', a: 'Ficha de contexto', m: 'm2', s: 'di-ficha-contexto' },
-    { n: '1', e: 'explorar', t: 'Zoom Out', d: 'Mapa de las cuatro fuerzas exógenas con hallazgos verificados.', a: 'Mapa de fuerzas', m: 'm3', s: 'di-zoom-out' },
-    { n: '2', e: 'explorar', t: 'Radar', d: 'Señales ubicadas por certeza × tiempo; la más crítica y menos observada.', a: 'Radar de señales', m: 'm3', s: 'di-zoom-out' },
-    { n: '3', e: 'enfocar', t: 'Clasificar', d: 'Hallazgos traducidos en oportunidades, necesidades y problemas.', a: 'Lista O/N/P', m: 'm4', s: 'di-retos' },
-    { n: '4', e: 'enfocar', t: 'Priorizar', d: 'Portafolio en H1 · H2 · H3 y una oportunidad elegida.', a: 'Portafolio por horizontes', m: 'm4', s: 'di-retos' },
-    { n: '5', e: 'enfocar', t: 'Encuadrar', d: 'Reto definido con el Scoping Canvas y su "¿Cómo podríamos…?".', a: 'Scoping Canvas', m: 'm4', s: 'di-retos' },
-    { n: '6', e: 'crear', t: 'Idear', d: 'Ideas del equipo ampliadas con IA y ubicadas en viabilidad × factibilidad.', a: 'Matriz de ideas', m: 'm5', s: 'di-ideacion-concepto' },
-    { n: '7', e: 'crear', t: 'Concepto', d: 'Ideas ganadoras combinadas en un concepto fuerte con supuestos críticos.', a: 'Ficha de concepto', m: 'm5', s: 'di-ideacion-concepto' },
-    { n: '8', e: 'validar', t: 'Prototipar', d: 'Supuesto asesino y el prototipo más simple, construido con IA.', a: 'Prototipo', m: 'm6', s: 'di-experimentos' },
-    { n: '9', e: 'validar', t: 'Probar', d: 'Test Card antes de probar y Learning Card después.', a: 'Test y Learning Card', m: 'm6', s: 'di-experimentos' },
-    { n: '10', e: 'validar', t: 'Decidir', d: 'Hoja de ruta 3 · 6 · 12 meses y revisión mensual del portafolio.', a: 'Hoja de ruta', m: 'm7', s: 'di-hoja-de-ruta' }
+  window.DI_LADDER = [
+    { n: 1, t: 'Eficiencia', d: 'Hacer lo mismo con menos tiempo o costo. Es el primer peldaño y financia los siguientes.', ex: 'Bancolombia: asistentes de programación en un equipo de unas 4.000 personas.' },
+    { n: 2, t: 'Calidad de decisión', d: 'Decidir mejor y más rápido: más opciones, supuestos explícitos, escenarios.', ex: 'Pre-mortem y comité asesor virtual antes de cada decisión grande.' },
+    { n: 3, t: 'Nuevas ofertas', d: 'Productos, servicios o experiencias que antes no eran posibles.', ex: 'Magalu: comprar todo dentro de WhatsApp con su asistente Lu.' },
+    { n: 4, t: 'Nuevo modelo', d: 'Cambiar cómo se crea, entrega y captura valor.', ex: 'NotCo empezó a licenciar a otras marcas el algoritmo con el que crea sus productos.' }
   ];
 
   const SKILLS = {
-    'di-innovation-loop': ['repeat', 'Orquesta el Distilled AI Innovation Loop completo: diagnostica en qué paso está el equipo, ejecuta el método y define el siguiente artefacto.'],
-    'di-ficha-contexto': ['clipboard-list', 'Entrevista corta que produce la ficha de contexto y la lectura crear · entregar · capturar valor.'],
-    'di-exposicion-ia': ['waves', 'Evalúa cómo la IA transforma tu modelo de negocio, mapea tareas humano–IA y ubica tu nivel de madurez.'],
-    'di-zoom-out': ['satellite', 'Vigilancia estratégica: cuatro fuerzas exógenas, señales débiles, verificación, radar certeza × tiempo y boletín mensual.'],
-    'di-retos': ['target', 'Clasifica en oportunidades, necesidades y problemas, prioriza por horizontes y encuadra con el Scoping Canvas.'],
-    'di-ideacion-concepto': ['lightbulb', 'Ideación estructurada, matriz viabilidad × factibilidad y ficha de concepto de 9 campos.'],
-    'di-experimentos': ['flask-conical', 'Supuesto asesino, prototipo más simple con IA, tres experimentos, Test Card y Learning Card.'],
-    'di-hoja-de-ruta': ['map', 'Cuatro niveles × tres horizontes, máximo tres iniciativas activas, hoja de ruta 3·6·12 y revisión mensual.']
+    'di-lider-copiloto': ['compass', 'Copiloto de liderazgo: entiende qué necesitas y aplica el método adecuado, con respuestas en formato ejecutivo.'],
+    'di-lider-briefing': ['file-text', 'Resúmenes ejecutivos de una página, preparación de reuniones, revisión de números y actas con compromisos.'],
+    'di-lider-decision': ['scale', 'Pre-mortem, abogado del diablo, escenarios, steelman, matriz ponderada y comité asesor virtual.'],
+    'di-lider-personas': ['users', 'Prepara 1:1, feedback difícil con el modelo SCI y la comunicación de cambios.'],
+    'di-lider-adopcion': ['rocket', 'Casos de uso priorizados, plan de adopción de 90 días, sesiones prácticas y tablero de adopción.'],
+    'di-lider-valor': ['trending-up', 'Escalera de valor, crear-entregar-capturar valor, business case en una página y ofertas nuevas.'],
+    'di-lider-gobierno': ['shield-check', 'Política de IA en una página, revisión de riesgos, verificación de respuestas y anonimización.']
   };
 
   /* ---------- Toast ---------- */
@@ -48,28 +42,22 @@
   const copy = async txt => { try { await navigator.clipboard.writeText(txt); } catch { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } };
 
   /* ---------- Ficha de contexto ---------- */
-  const FICHA_TPL = `FICHA DE CONTEXTO
-Empresa: [nombre o descripción anonimizada]
-Sector y subsector:
-Geografía:
-Clientes principales:
-Propuesta de valor actual:
-Prioridades estratégicas (3):
-Retos o dolores actuales:
-Capacidades distintivas:
-Restricciones:
-Recursos para innovar:
-No compartir con la IA:
-
-CÓMO CREAMOS, ENTREGAMOS Y CAPTURAMOS VALOR
-Crear:
-Entregar:
-Capturar:`;
+  const FICHA_TPL = `FICHA DE LIDERAZGO
+Rol:
+Empresa y sector: [nombre o descripción anonimizada]
+Equipo que lidero:
+Resultados clave de este año (3):
+Decisiones recurrentes (y frecuencia):
+En qué se me va el tiempo:
+Stakeholders principales:
+Restricciones (datos, regulación, cultura):
+Nivel actual de uso de IA y herramientas disponibles:
+Lo que quiero delegar o hacer mejor:`;
   const ficha = () => store.get('ficha', '');
   const withFicha = txt => {
     const f = ficha().trim();
     if (!f) return txt;
-    return txt.replace(/\[PEGA AQUÍ TU FICHA DE CONTEXTO\]|\[PEGA LA FICHA DE CONTEXTO\]/g, f);
+    return txt.replace(/\[PEGA AQUÍ TU FICHA DE LIDERAZGO\]/g, f);
   };
   const sb = $('.sidebar'), mb = $('#menu-btn');
   const closeMenu = () => { sb.classList.remove('open'); document.body.classList.remove('menu-open'); mb.setAttribute('aria-expanded', 'false'); };
@@ -82,14 +70,14 @@ Capturar:`;
   $('#ficha-save').onclick = () => { store.set('ficha', $('#ficha-txt').value); toast('Ficha guardada en este navegador'); updateFab(); };
   $('#ficha-tpl').onclick = () => { if (!$('#ficha-txt').value.trim()) $('#ficha-txt').value = FICHA_TPL; };
   $('#ficha-del').onclick = () => { store.set('ficha', ''); $('#ficha-txt').value = ''; toast('Ficha borrada'); updateFab(); };
-  const updateFab = () => { const on = !!ficha().trim(); $('#ficha-side').classList.toggle('on', on); $('.tb-ficha').classList.toggle('on', on); $('#ficha-side span').textContent = on ? 'Ficha de contexto activa' : 'Mi ficha de contexto'; };
+  const updateFab = () => { const on = !!ficha().trim(); $('#ficha-side').classList.toggle('on', on); $('.tb-ficha').classList.toggle('on', on); $('#ficha-side span').textContent = on ? 'Ficha de liderazgo activa' : 'Mi ficha de liderazgo'; };
   updateFab();
 
   /* ---------- Prompt cards ---------- */
   function promptCard(id, openFirst) {
     const p = P[id]; if (!p) return '';
     const kind = p.tipo === 'agente' ? `${I('bot')} Agente` : `${I('message-square')} Prompt`;
-    const needsFicha = /FICHA DE CONTEXTO\]/.test(p.texto);
+    const needsFicha = /FICHA DE LIDERAZGO\]/.test(p.texto);
     return `<details class="prompt ${p.tipo}" data-id="${id}" ${openFirst ? 'open' : ''}>
       <summary><span class="chev">${I('chevron-right')}</span><span class="t">${esc(p.titulo)}</span><span class="k">${kind}</span></summary>
       <div class="body">${p.nota ? `<div class="note">${esc(p.nota)}${needsFicha ? ' · <b>Inserta tu ficha automáticamente.</b>' : ''}</div>` : ''}
@@ -104,7 +92,7 @@ Capturar:`;
     const b = e.target.closest('[data-copy]'); if (!b) return;
     await copy(withFicha(P[b.dataset.copy].texto));
     const ok = b.parentElement.querySelector('.ok'); ok.classList.add('show'); setTimeout(() => ok.classList.remove('show'), 1600);
-    toast(ficha().trim() && /FICHA DE CONTEXTO\]/.test(P[b.dataset.copy].texto) ? 'Copiado con tu ficha de contexto' : 'Copiado al portapapeles');
+    toast(ficha().trim() && /FICHA DE LIDERAZGO\]/.test(P[b.dataset.copy].texto) ? 'Copiado con tu ficha de liderazgo' : 'Copiado al portapapeles');
   });
 
   /* ---------- Skills ---------- */
@@ -115,7 +103,7 @@ Capturar:`;
   $$('[data-gh]').forEach(a => { a.href = ghUrl(a.dataset.gh); a.target = '_blank'; a.rel = 'noopener'; });
 
   /* ---------- Toolkit ---------- */
-  const MODS = { '00-sistema': 'Sistema', '01-transformacion': 'Transformación', '02-contexto-y-valor': 'Contexto', '03-vigilancia': 'Vigilancia', '04-retos': 'Retos', '05-ideacion-concepto': 'Ideación', '06-prototipo-experimento': 'Experimentos', '07-portafolio-y-sistema': 'Portafolio' };
+  const MODS = { '00-sistema': 'Sistema', '01-urgencia': 'Urgencia', '02-capacidades': 'Capacidades', '03-mi-rol': 'Mi rol', '04-decidir': 'Decidir', '05-adopcion': 'Equipo', '06-valor': 'Valor', '07-gobierno': 'Gobierno', '08-plan': 'Plan' };
   let filt = 'all';
   $('#kit-filters').innerHTML = `<button class="on" data-f="all">Todos</button><button data-f="agente">Solo agentes</button>` + Object.entries(MODS).map(([k, v]) => `<button data-f="${k}">${v}</button>`).join('');
   const renderKit = () => {
@@ -131,12 +119,12 @@ Capturar:`;
   renderKit();
   $('#nprompts').textContent = Object.keys(P).length;
   const FILES = [
-    ['file-spreadsheet', 'Tablero de portafolio (Excel)', 'herramientas/tablero-portafolio-innovacion.xlsx', 'Señales, oportunidades, portafolio, experimentos y tablero', true],
-    ['printer', 'Canvas imprimibles (PDF)', 'plantillas/canvas-imprimibles.html', 'Scoping Canvas, radar, matrices, ficha, Test/Learning Card, hoja de ruta', true],
-    ['clipboard-list', 'Ficha de contexto', 'plantillas/01-ficha-de-contexto.md'], ['satellite', 'Mapa de fuerzas', 'plantillas/02-mapa-de-fuerzas.md'], ['radar', 'Radar de señales', 'plantillas/03-radar-de-senales.md'],
-    ['list-checks', 'Oportunidades, necesidades y problemas', 'plantillas/04-oportunidades-necesidades-problemas.md'], ['target', 'Scoping Canvas', 'plantillas/05-scoping-canvas.md'], ['lightbulb', 'Matriz de ideas', 'plantillas/06-matriz-ideas.md'],
-    ['blocks', 'Ficha de concepto', 'plantillas/07-ficha-de-concepto.md'], ['crosshair', 'Mapa de supuestos', 'plantillas/08-mapa-de-supuestos.md'], ['flask-conical', 'Test Card', 'plantillas/09-test-card.md'],
-    ['book-open', 'Learning Card', 'plantillas/10-learning-card.md'], ['map', 'Hoja de ruta 3·6·12', 'plantillas/11-hoja-de-ruta.md'], ['mic', 'Pitch de 60 segundos', 'plantillas/12-pitch-60.md']
+    ['file-spreadsheet', 'Tablero de adopción (Excel)', 'herramientas/tablero-adopcion-ia.xlsx', 'Casos de uso, adopción del equipo y tablero', true],
+    ['printer', 'Canvas imprimibles (PDF)', 'plantillas/canvas-imprimibles.html', 'Auditoría de la semana, capacidades, pre-mortem, casos de uso, política y plan', true],
+    ['clipboard-list', 'Ficha de liderazgo', 'plantillas/01-ficha-de-liderazgo.md'], ['calendar-clock', 'Auditoría de mi semana', 'plantillas/02-auditoria-de-mi-semana.md'],
+    ['layout-grid', 'Mapa de capacidades', 'plantillas/03-mapa-de-capacidades.md'], ['skull', 'Pre-mortem', 'plantillas/04-pre-mortem.md'],
+    ['list-checks', 'Casos de uso del equipo', 'plantillas/05-casos-de-uso-del-equipo.md'], ['circle-dollar-sign', 'Business case de IA', 'plantillas/06-business-case-ia.md'],
+    ['shield-check', 'Política de IA en una página', 'plantillas/07-politica-ia-una-pagina.md'], ['map', 'Plan 30 · 60 · 90', 'plantillas/08-plan-30-60-90.md']
   ];
   $('#kit-files').innerHTML = FILES.map(([ic, t, p, d, local]) => `<a href="${local ? p : ghUrl(p)}" target="_blank" rel="noopener" ${p.endsWith('.xlsx') ? 'download' : ''}><span class="file-ic">${I(ic)}</span><span>${t}<small>${d || 'Plantilla en Markdown · GitHub'}</small></span></a>`).join('');
 
@@ -151,22 +139,12 @@ Capturar:`;
   };
   $$('.mark').forEach(b => b.onclick = () => { done.has(b.dataset.mod) ? done.delete(b.dataset.mod) : done.add(b.dataset.mod); store.set('done', [...done]); paint(); if (done.has(b.dataset.mod)) toast('¡Bien! Módulo completado'); });
   paint();
-  /* ---------- Loop: 4 etapas ---------- */
-  const STG = window.DI_STAGES, LOOP = window.DI_LOOP;
-  const stg = k => STG.find(x => x.k === k);
-  $('#loop-stages').innerHTML = STG.map(e => `<button class="stg" data-e="${e.k}" style="--c:${e.c}">
-    <span class="stg-n">Etapa ${e.n}</span><b>${e.t}</b><span class="stg-q">${e.q}</span>
-    <ol>${LOOP.filter(s => s.e === e.k).map(s => `<li><i>${s.n}</i>${s.t}</li>`).join('')}</ol>
-    <span class="stg-out">Sale con: ${e.out}</span></button>`).join('');
-  $$('#loop-stages .stg').forEach(b => b.onclick = () => { const i = LOOP.findIndex(s => s.e === b.dataset.e); window.DI_LOOP_SHOW && window.DI_LOOP_SHOW(i); $('#stage-loop').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-  window.DI_LOOP_ACTIVE = i => $$('#loop-stages .stg').forEach(b => b.classList.toggle('on', b.dataset.e === LOOP[i].e));
-
   /* ---------- Casos: análisis del método en la práctica ---------- */
   const CASES = window.DI_CASES || [];
-  const GROUPS = [...STG.map(e => ({ k: e.k, t: `Etapa ${e.n} · ${e.t}`, q: e.q, c: e.c, m: e.m })), { k: 'ia', t: 'Capacidad con IA', q: '¿Cómo se instala la IA para que se quede?', c: '#0F3B49', m: 'kit' }];
+  const GROUPS = window.DI_GROUPS || [];
   const grp = k => GROUPS.find(g => g.k === k);
   const caseCard = (c, withId) => `<article class="case ${c.origen}" ${withId ? `id="caso-${c.id}"` : ''} style="--c:${grp(c.etapa).c}">
-    <header><span class="case-orig">${c.origen === 'distilled' ? '<img src="assets/brand/monogram-navy.png" alt="">Distilled Innovation' : 'América Latina · fuente pública'}</span>
+    <header><span class="case-orig">${c.origen === 'distilled' ? '<img src="assets/brand/monogram-navy.png" alt="">Distilled Innovation' : 'Caso público · con fuentes'}</span>
     <h4>${esc(c.org)} <small>${esc(c.anio)}</small></h4><span class="case-pasos">${esc(c.pasos)}</span></header>
     <div class="case-b"><h5>${c.origen === 'distilled' ? 'Qué hicimos' : 'Qué hicieron'}</h5><p>${esc(c.hicimos)}</p>
     <h5>Evidencia</h5><ul>${c.evidencia.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -178,8 +156,8 @@ Capturar:`;
     <div class="cg-head"><span class="cg-bar"></span><div><h3>${g.t}</h3><p>${g.q}</p></div></div>
     <div class="grid g2">${cs.map(c => caseCard(c, true)).join('')}</div></section>` : ''; }).join('');
   if ($('#ncasos')) $('#ncasos').textContent = CASES.length;
-  $$('.rel-cases').forEach(el => { const cs = el.dataset.cases.split(',').map(id => CASES.find(c => c.id === id)).filter(Boolean); el.innerHTML = `<h3>${I('briefcase', 'h')}${el.dataset.title || 'En la práctica'}</h3><div class="grid g2">${cs.map(c => caseCard(c)).join('')}</div><a class="more" href="#casos">Ver el análisis de casos por etapa →</a>`; });
-  if ($('#m8-proof')) $('#m8-proof').innerHTML = `<h3 style="margin-top:44px">Experiencia que respalda el método</h3><div class="grid g3 proof-grid">${['summa', 'argos', 'epm'].map(id => CASES.find(c => c.id === id)).filter(Boolean).map(c => `<a class="proof-card" href="#caso-${c.id}"><b>${esc(c.org)}</b><span>${esc(c.evidencia[0])}</span><small>${esc(c.pasos)}</small></a>`).join('')}</div>`;
+  $$('.rel-cases').forEach(el => { const cs = el.dataset.cases.split(',').map(id => CASES.find(c => c.id === id)).filter(Boolean); el.innerHTML = `<h3>${I('briefcase', 'h')}${el.dataset.title || 'En la práctica'}</h3><div class="grid g2">${cs.map(c => caseCard(c)).join('')}</div><a class="more" href="#casos">Ver todos los casos →</a>`; });
+  if ($('#m8-proof')) $('#m8-proof').innerHTML = `<h3 style="margin-top:10px">Experiencia que respalda el curso</h3><div class="grid g3 proof-grid">${['argos', 'summa', 'madera'].map(id => CASES.find(c => c.id === id)).filter(Boolean).map(c => `<a class="proof-card" href="#caso-${c.id}"><b>${esc(c.org)}</b><span>${esc(c.evidencia[0])}</span><small>${esc(c.pasos)}</small></a>`).join('')}</div>`;
 
   /* ---------- Navegación por secciones ---------- */
   const pages = $$('main > section, main > header');
@@ -209,8 +187,8 @@ Capturar:`;
     lastPage = id;
     $$('#nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
     $$(`#${id} .reveal`).forEach(r => r.classList.add('in'));
-    document.title = (id === 'inicio' ? '' : label(id) + ' · ') + 'Gestión de la innovación con IA · Distilled Innovation';
-    $('#tb-title').textContent = id === 'inicio' ? 'Gestión de la innovación con IA' : label(id);
+    document.title = (id === 'inicio' ? '' : label(id) + ' · ') + 'IA para líderes · Distilled Innovation';
+    $('#tb-title').textContent = id === 'inicio' ? 'IA para líderes' : label(id);
     if (changed) { scrollTo({ top: 0, behavior: 'instant' }); dispatchEvent(new Event('resize')); }
   };
   addEventListener('hashchange', route);
@@ -229,24 +207,24 @@ Capturar:`;
 
   /* ---------- Diagnóstico ---------- */
   const DQ = [
-    ['Reglas', '¿Existen reglas claras sobre qué datos se pueden usar con IA?', ['No', 'Informales', 'Escritas', 'Escritas y aplicadas']],
-    ['Contexto', '¿Los equipos usan un contexto común de la empresa al trabajar con IA?', ['No', 'A veces', 'Sí, una ficha', 'Sí, en agentes y proyectos']],
-    ['Vigilancia', '¿Cada cuánto leen el entorno de forma estructurada?', ['Casi nunca', 'Por proyecto', 'Trimestral', 'Continua, con boletines']],
-    ['Método', '¿Tienen un método común para pasar de la señal al reto y a la idea?', ['No', 'Cada equipo el suyo', 'Uno común', 'Uno común y asistido por IA']],
-    ['Prototipos', '¿Cuánto tarda un equipo de negocio en tener un prototipo para mostrar?', ['Meses', 'Semanas', 'Días', 'Horas']],
-    ['Evidencia', '¿Las decisiones de innovación se toman con criterios de éxito definidos antes?', ['Nunca', 'Rara vez', 'A menudo', 'Siempre']],
-    ['Portafolio', '¿Gestionan un portafolio balanceado por horizontes con revisión periódica?', ['No', 'Lista de proyectos', 'Portafolio sin cadencia', 'Portafolio con comité mensual']],
-    ['Capacidad', '¿El método vive en activos reutilizables (prompts, agentes, skills, plantillas)?', ['No', 'Algunos documentos', 'Biblioteca compartida', 'Skills y agentes en uso']]
+    ['Frecuencia', '¿Cada cuánto usas IA en tu trabajo?', ['Casi nunca', 'Algunas veces al mes', 'Cada semana', 'Todos los días']],
+    ['Contexto', '¿Le das contexto de tu rol y tu empresa cuando la usas?', ['No', 'A veces', 'Casi siempre', 'Tengo una ficha o un agente']],
+    ['Decisiones', '¿Usas IA para preparar o cuestionar decisiones?', ['Nunca', 'Rara vez', 'En decisiones importantes', 'Es parte de mi método']],
+    ['Verificación', '¿Verificas cifras, nombres y citas antes de usarlos?', ['No', 'A veces', 'Casi siempre', 'Siempre, con un método']],
+    ['Ejemplo', '¿Tu equipo te ve usando IA y compartiendo cómo lo haces?', ['No', 'Rara vez', 'A veces', 'Sí, de forma habitual']],
+    ['Equipo', '¿Cuántas personas de tu equipo usan IA cada semana?', ['No lo sé', 'Pocas', 'La mitad', 'Casi todas']],
+    ['Reglas', '¿Hay reglas claras sobre datos y herramientas de IA en tu área?', ['No', 'Informales', 'Escritas', 'Escritas y aplicadas']],
+    ['Valor', '¿Tienes casos de uso de IA con resultados medidos?', ['Ninguno', 'Ideas', '1 o 2 pilotos', 'Varios en operación']]
   ];
   const ans = store.get('diag', {});
   $('#diag-qs').innerHTML = DQ.map(([k, q, o], i) => `<div class="q-item"><p>${i + 1}. ${q}</p><div class="opts" data-q="${i}">${o.map((t, j) => `<button data-v="${j}" class="${ans[i] === j ? 'sel' : ''}">${t}</button>`).join('')}</div></div>`).join('');
   $('#diag-qs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const q = +b.parentElement.dataset.q; ans[q] = +b.dataset.v; store.set('diag', ans); $$('button', b.parentElement).forEach(x => x.classList.toggle('sel', x === b)); diagResult(); };
   const LV = [
-    ['1 · Uso individual', 'La IA se usa de forma aislada y sin reglas. El primer paso es proteger la información y darle contexto a la herramienta.', 'Ruta sugerida: taller “Innovar para seguir siendo relevantes” + reglas de uso de IA (prompt del módulo 1).'],
-    ['2 · Uso de equipo', 'Hay prácticas compartidas, pero falta un método común que convierta ideas en decisiones.', 'Ruta sugerida: taller “IA para la gestión de la innovación” (8 h) para instalar el loop completo.'],
-    ['3 · Proceso asistido', 'El método existe y la IA lo acelera. El reto es que los pilotos se conviertan en portafolio.', 'Ruta sugerida: Venture Building Estratégico para H3 + diseño de portafolio y cadencias.'],
-    ['4 · Sistema', 'La innovación funciona como sistema. La ventaja vendrá de datos propios y aprendizaje acumulado.', 'Ruta sugerida: diseño del sistema o centro de innovación + agentes y skills a la medida.'],
-    ['5 · Ventaja', 'La IA habilita nuevos modelos y aprendes más rápido que el mercado. Cuida la exploración continua.', 'Ruta sugerida: agentes y skills a la medida conectados a tus herramientas y gobierno de la IA.']
+    ['1 · Curioso', 'Has probado la IA pero no forma parte de tu trabajo. El primer paso es crear el hábito con tareas reales de tu rol.', 'Empieza por el módulo 3: un ejercicio de 10 minutos al día durante dos semanas (prompt "Construye el hábito").'],
+    ['2 · Usuario', 'La usas para tareas puntuales. El salto está en darle contexto y usarla para pensar, no solo para escribir.', 'Construye tu ficha de liderazgo y practica el módulo 4 con una decisión real de esta semana.'],
+    ['3 · Practicante', 'La usas con método. Ahora tu equipo necesita verte, tener permiso y reglas claras.', 'Módulo 5: comparte tus prompts, prioriza 3 casos de uso y escribe la política en una página.'],
+    ['4 · Multiplicador', 'Tu equipo la adopta. El reto es convertir la adopción en valor medible.', 'Módulo 6: ubica tus casos en la escalera de valor y arma un business case con criterio de fracaso.'],
+    ['5 · Transformador', 'Lideras con IA y la conviertes en valor. Cuida el gobierno y la exploración de nuevos modelos.', 'Módulo 7 y conversación con Distilled sobre agentes, skills y gobierno a la medida.']
   ];
   function diagResult() {
     const n = Object.keys(ans).length; if (n < DQ.length) { $('#diag-res').hidden = true; return; }
@@ -267,24 +245,6 @@ Capturar:`;
     vals.forEach((v, i) => { const [a, b] = pt(i, R * Math.max(.04, v)); x.beginPath(); x.arc(a, b, 4, 0, 7); x.fillStyle = '#0F3B49'; x.fill(); });
   }
   diagResult();
-
-  /* ---------- HMW builder ---------- */
-  const hmw = () => {
-    const v = $('#hmw-v').value.trim(), o = $('#hmw-o').value.trim(), q = $('#hmw-q').value.trim(), r = $('#hmw-r').value.trim();
-    const txt = `¿Cómo podríamos ${v || '[verbo]'} ${o || '[qué]'} para ${q || '[quién]'} de modo que ${r || '[resultado]'}?`;
-    $('#hmw-out').textContent = txt;
-    const all = (v + o + r).toLowerCase();
-    const checks = [
-      [q.split(' ').length >= 2, 'Para quién es específico (más de una palabra)'],
-      [!!r, 'Tiene un resultado esperado'],
-      [!/\b(app|aplicaci[oó]n|plataforma|chatbot|software|web)\b/.test(all), 'No menciona una solución (app, plataforma, chatbot…)'],
-      [!/^innovar$/.test(v.toLowerCase()) && v.length > 2, 'El verbo es concreto (no “innovar”)']
-    ];
-    $('#hmw-checks').innerHTML = checks.map(([ok, t]) => `<div class="chk ${ok ? 'ok' : 'warn'}">${I(ok ? 'circle-check' : 'triangle-alert')}<span>${t}</span></div>`).join('');
-    return txt;
-  };
-  $$('#hmw input').forEach(i => i.oninput = hmw); hmw();
-  $('#hmw-copy').onclick = async () => { await copy(P['prueba-hmw'].texto.replace('[PEGA EL "¿CÓMO PODRÍAMOS…?"]', hmw())); toast('Reto copiado dentro del prompt de prueba'); };
 
   /* ---------- Generic matrix ---------- */
   function matrix(cfg) {
@@ -307,28 +267,91 @@ Capturar:`;
     if (cfg.list) $(cfg.list).onclick = e => { const b = e.target.closest('button'); if (b) { items.splice(+b.dataset.i, 1); draw(); } };
     draw(); return items;
   }
-  const vfq = it => it.y >= 3.5 && it.x >= 3.5 ? 'Ganadora' : it.y >= 3.5 ? 'Apuesta' : it.x >= 3.5 ? 'Potenciar' : 'Descartar';
-  const vfItems = matrix({ key: 'vf', m: '#vf-m', name: '#vf-name', ix: '#vf-f', ixv: '#vf-fv', iy: '#vf-v', iyv: '#vf-vv', add: '#vf-add', clear: '#vf-clear', list: '#vf-list', lx: 'viabilidad', ly: 'factibilidad', q: vfq, cls: it => vfq(it) === 'Ganadora' ? 'win' : '',
-    seed: [{ n: 'Ejemplo: reporte automático de precios', x: 4, y: 4.5 }, { n: 'Ejemplo: marketplace regional', x: 2, y: 4 }] });
-  $('#vf-export').onclick = async () => { await copy('Idea | Viabilidad | Factibilidad | Cuadrante\n' + vfItems.map(i => `${i.n} | ${i.y} | ${i.x} | ${vfq(i)}`).join('\n')); toast('Tabla copiada'); };
-  matrix({ key: 'sa', m: '#sa-m', name: '#sa-name', ix: '#sa-u', ixv: '#sa-uv', iy: '#sa-c', iyv: '#sa-cv', add: '#sa-add', clear: '#sa-clear', cls: it => it.x >= 3.5 && it.y >= 3.5 ? 'kill' : '', q: () => '', lx: '', ly: '',
-    seed: [{ n: 'Ejemplo: pagarían una suscripción', x: 4.5, y: 5 }, { n: 'Ejemplo: podemos integrar los datos', x: 2, y: 3.5 }],
-    after: items => {
-      if (!items.length) { $('#sa-out').textContent = 'Agrega supuestos para encontrar el asesino.'; return; }
-      const k = [...items].sort((a, b) => (b.x * b.y) - (a.x * a.y))[0];
-      $('#sa-out').textContent = `Supuesto asesino: “${k.n}”\nCriticidad ${k.y} · Incertidumbre ${k.x}\n\nSiguiente paso: diseña 3 experimentos (prompt “Diseña 3 experimentos”) empezando por uno ejecutable esta semana, sin presupuesto.`;
-    } });
+  const ucq = it => it.y >= 3.5 && it.x >= 3.5 ? 'Ganador rápido' : it.y >= 3.5 ? 'Apuesta' : it.x >= 3.5 ? 'Mejora menor' : 'Descartar';
+  const ucItems = matrix({ key: 'uc', m: '#uc-m', name: '#uc-name', ix: '#uc-f', ixv: '#uc-fv', iy: '#uc-v', iyv: '#uc-vv', add: '#uc-add', clear: '#uc-clear', list: '#uc-list', lx: 'valor', ly: 'factibilidad', q: ucq, cls: it => ucq(it) === 'Ganador rápido' ? 'win' : '',
+    seed: [{ n: 'Ejemplo: resumen semanal de ventas', x: 4.5, y: 4 }, { n: 'Ejemplo: agente de atención a clientes', x: 2, y: 4.5 }] });
+  $('#uc-export').onclick = async () => { await copy('Caso de uso | Valor | Factibilidad | Cuadrante\n' + ucItems.map(i => `${i.n} | ${i.y} | ${i.x} | ${ucq(i)}`).join('\n')); toast('Tabla copiada'); };
 
-  /* ---------- Test card ---------- */
-  const tc = () => {
-    const g = i => $('#tc-' + i).value.trim();
-    const t = `TEST CARD\nCreemos que… ${g(1) || '[supuesto]'}\nPara verificarlo, vamos a… ${g(2) || '[experimento]'}\nY mediremos… ${g(3) || '[métrica]'}\nEstamos en lo correcto si… ${g(4) || '[umbral]'} en ${g(5) || '[plazo]'}\nFracaso si… ${g(6) || '[criterio de fracaso]'}`;
-    $('#tc-out').textContent = t;
-    const checks = [[/\d/.test(g(4)), 'El umbral tiene un número'], [!!g(5), 'Tiene plazo'], [!!g(6), 'Tiene criterio de fracaso'],
-      [!/(opini|gust|encuesta de satisf)/i.test(g(3)), 'Mide comportamiento, no solo opinión'], [!/\by\b.*\by\b/.test(g(1)) || g(1).length < 140, 'Prueba un solo supuesto']];
-    $('#tc-checks').innerHTML = checks.map(([ok, x]) => `<div class="chk ${ok ? 'ok' : 'warn'}">${I(ok ? 'circle-check' : 'triangle-alert')}<span>${x}</span></div>`).join('');
-    return t;
+  /* ---------- Capacidades (tarjetas) ---------- */
+  $('#caps-grid').innerHTML = window.DI_CAPS.map((c, i) => `<div class="card cap" style="--c:${c.c}"><div class="ic">${I(c.ic)}</div><span class="cap-n">Capacidad ${i + 1}</span><h4>${c.t}</h4><p>${c.d}</p><small><b>Ejemplo:</b> ${c.ex}</small><button class="btn line sm" data-copy="${c.p}">Copiar el ejercicio</button></div>`).join('');
+
+  /* ---------- Auditoría de mi semana ---------- */
+  const WK = [
+    ['reuniones', 'Reuniones', 25], ['correo', 'Correo y mensajes', 40], ['docs', 'Documentos e informes', 40], ['datos', 'Análisis de datos', 35],
+    ['decisiones', 'Decisiones y estrategia', 15], ['personas', 'Personas y 1:1', 10], ['clientes', 'Clientes y externos', 15]
+  ];
+  const wk = store.get('week', Object.fromEntries(WK.map(([k, , pct]) => [k, { h: { reuniones: 14, correo: 8, docs: 6, datos: 3, decisiones: 4, personas: 5, clientes: 5 }[k], p: pct }])));
+  $('#week-rows').innerHTML = `<div class="wk-head"><span>Actividad</span><span>Horas por semana</span><span>% que la IA podría acelerar</span></div>` + WK.map(([k, t]) => `<div class="wk-row" data-k="${k}"><span class="wk-t">${t}</span>
+    <div class="range"><input type="range" min="0" max="30" step="1" data-f="h" value="${wk[k].h}" aria-label="Horas de ${t}"><b data-o="h">${wk[k].h}</b></div>
+    <div class="range"><input type="range" min="0" max="80" step="5" data-f="p" value="${wk[k].p}" aria-label="Porcentaje de ${t}"><b data-o="p">${wk[k].p}%</b></div></div>`).join('');
+  const drawWeek = () => {
+    const c = $('#week-chart'), x = c.getContext('2d'), W = c.width, H = c.height;
+    const rows = WK.map(([k, t]) => ({ t, h: wk[k].h, f: wk[k].h * wk[k].p / 100 }));
+    const tot = rows.reduce((a, r) => a + r.h, 0), free = rows.reduce((a, r) => a + r.f, 0);
+    $('#week-total').textContent = tot; $('#week-free').textContent = free.toFixed(1); $('#week-year').textContent = Math.round(free * 46);
+    x.clearRect(0, 0, W, H); const max = Math.max(10, ...rows.map(r => r.h)); const bh = (H - 20) / rows.length;
+    x.font = '600 12px Montserrat, sans-serif'; x.textBaseline = 'middle';
+    rows.forEach((r, i) => {
+      const y = 10 + i * bh, w = (W - 190) * r.h / max, wf = (W - 190) * r.f / max;
+      x.fillStyle = '#0F3B49'; x.textAlign = 'right'; x.fillText(r.t, 160, y + bh / 2);
+      x.fillStyle = '#d8e3e7'; x.fillRect(170, y + 4, w, bh - 8);
+      x.fillStyle = '#00b894'; x.fillRect(170, y + 4, wf, bh - 8);
+      x.fillStyle = '#0F3B49'; x.textAlign = 'left'; x.fillText(`${r.h} h`, 176 + w, y + bh / 2);
+    });
   };
-  $$('#tc input, #tc textarea').forEach(i => i.oninput = tc); tc();
-  $('#tc-copy').onclick = async () => { await copy(tc()); toast('Test Card copiada'); };
+  $('#week-rows').oninput = e => { const r = e.target.closest('.wk-row'); if (!r) return; const f = e.target.dataset.f; wk[r.dataset.k][f] = +e.target.value; $(`[data-o="${f}"]`, r).textContent = e.target.value + (f === 'p' ? '%' : ''); store.set('week', wk); drawWeek(); };
+  drawWeek();
+  $('#week-copy').onclick = async () => {
+    const tbl = WK.map(([k, t]) => `${t}: ${wk[k].h} h/semana · ${wk[k].p}% acelerable (mi estimación)`).join('\n');
+    await copy(withFicha(P['auditoria-semana'].texto.replace('[PEGA AQUÍ TU AGENDA O LISTA DE ACTIVIDADES CON SU DURACIÓN]', tbl))); toast('Auditoría copiada dentro del prompt');
+  };
+
+  /* ---------- Ejercicios in situ con temporizador ---------- */
+  const DRILLS = [
+    ['calendar-check', 'Tengo una reunión importante', 'Prepara mensaje, objeciones y cierre en 10 minutos.', 'preparar-junta'],
+    ['file-text', 'Me llegó un informe largo', 'Conviértelo en una página con cifras y vacíos.', 'resumen-ejecutivo'],
+    ['calculator', 'Debo aprobar un presupuesto', 'Revísalo como un CFO escéptico.', 'revisar-numeros'],
+    ['skull', 'Estoy por tomar una decisión', 'Haz un pre-mortem antes de aprobar.', 'pre-mortem'],
+    ['message-circle', 'Tengo un 1:1 difícil', 'Prepara apertura, preguntas y acuerdo.', 'preparar-1a1'],
+    ['megaphone', 'Debo comunicar un cambio', 'Mensaje, preocupaciones y respuestas honestas.', 'comunicar-cambio'],
+    ['list-todo', 'Acabo de salir de una reunión', 'Decisiones, compromisos y correo de seguimiento.', 'cerrar-reunion'],
+    ['chart-column', 'Tengo una tabla de datos', 'Tendencias, alertas y el gráfico para presentarla.', 'cap-analizar']
+  ];
+  $('#drills').innerHTML = DRILLS.map(([ic, t, d, id]) => `<div class="drill"><div class="ic">${I(ic)}</div><div><h4>${t}</h4><p>${d}</p><div class="acts"><button class="btn primary sm" data-copy="${id}">Copiar prompt</button><button class="btn line sm" data-timer="${id}">${I('timer')} Empezar 10 minutos</button><a class="btn line sm" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude ↗</a></div></div></div>`).join('');
+  let tmr = null;
+  const stopTimer = () => { clearInterval(tmr); tmr = null; $('#timer').hidden = true; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-timer]'); if (!b) return;
+    clearInterval(tmr); let left = 600; $('#timer').hidden = false; $('#timer').classList.remove('end');
+    const paintT = () => { $('#timer-t').textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; };
+    paintT(); tmr = setInterval(() => { left--; paintT(); if (left <= 0) { clearInterval(tmr); $('#timer').classList.add('end'); $('#timer-t').textContent = '¡Tiempo! ¿Qué aprendiste?'; } }, 1000);
+    toast('Temporizador de 10 minutos en marcha');
+  });
+  $('#timer-x').onclick = stopTimer;
+
+  /* ---------- Política de IA ---------- */
+  const PD = ['Datos personales de clientes o colaboradores', 'Información financiera no publicada', 'Estrategia, precios o negociaciones en curso', 'Contraseñas, claves o credenciales', 'Información de salud', 'Contratos y documentos legales confidenciales'];
+  const PU = ['Resumir y estructurar documentos internos no confidenciales', 'Redactar borradores de comunicaciones', 'Preparar reuniones y presentaciones', 'Analizar datos anonimizados', 'Generar ideas y explorar escenarios', 'Aprender y formarse'];
+  const pol = store.get('pol', { data: PD.slice(0, 4), uses: PU.slice(0, 4) });
+  const chk = (id, list, key) => { $(id).innerHTML = list.map(t => `<label class="ck"><input type="checkbox" value="${esc(t)}" ${pol[key].includes(t) ? 'checked' : ''}> ${esc(t)}</label>`).join(''); };
+  chk('#pol-data', PD, 'data'); chk('#pol-uses', PU, 'uses');
+  const polTxt = () => {
+    pol.data = $$('#pol-data input:checked').map(i => i.value); pol.uses = $$('#pol-uses input:checked').map(i => i.value); store.set('pol', pol);
+    const org = $('#pol-org').value.trim() || '[organización o área]';
+    const t = `POLÍTICA DE USO DE IA · ${org}\n\nPropósito: usar la IA para trabajar mejor y más rápido, protegiendo a nuestros clientes, a nuestra gente y a la organización.\n\nHerramientas aprobadas: ${$('#pol-tools').value.trim() || '[lista de herramientas]'}\n\nQué SÍ hacemos:\n${pol.uses.map(u => '• ' + u).join('\n') || '• [usos recomendados]'}\n\nQué NUNCA ingresamos en herramientas de IA:\n${pol.data.map(u => '• ' + u).join('\n') || '• [información sensible]'}\n\nVerificación: revisamos cifras, nombres, citas y conclusiones antes de usar cualquier resultado. La IA propone; una persona decide y responde.\n\nTransparencia: informamos cuando un entregable a clientes o a la junta se apoyó de forma sustancial en IA.\n\nResponsable: ${$('#pol-owner').value.trim() || '[responsable]'} · Revisión de esta política cada ${$('#pol-rev').value}.`;
+    $('#pol-out').textContent = t; return t;
+  };
+  $('#pol').addEventListener('input', polTxt); $('#pol').addEventListener('change', polTxt); polTxt();
+  $('#pol-copy').onclick = async () => { await copy(polTxt()); toast('Política copiada'); };
+
+  /* ---------- Plan 30 · 60 · 90 ---------- */
+  const PR = [['habito', 'Hábito personal'], ['equipo', 'Acción con mi equipo'], ['valor', 'Caso de uso de valor (y métrica)']];
+  const PC = ['30 días', '60 días', '90 días'];
+  const plan = store.get('plan', {});
+  $('#plan-grid').innerHTML = `<div></div>${PC.map(c => `<div class="pg-h">${c}</div>`).join('')}` + PR.map(([k, t]) => `<div class="pg-r">${t}</div>${PC.map((c, j) => `<textarea data-k="${k}${j}" rows="3" aria-label="${t}, ${c}" placeholder="${j === 0 && k === 'habito' ? 'Ej.: 10 minutos de IA cada mañana para preparar el día' : ''}">${esc(plan[k + j] || '')}</textarea>`).join('')}`).join('');
+  $('#plan-first').value = plan.first || '';
+  $('#plan').addEventListener('input', e => { if (e.target.dataset.k) plan[e.target.dataset.k] = e.target.value; if (e.target.id === 'plan-first') plan.first = e.target.value; store.set('plan', plan); });
+  const planTxt = () => `MI PLAN 30 · 60 · 90 PARA LIDERAR CON IA\n\n` + PC.map((c, j) => `${c.toUpperCase()}\n` + PR.map(([k, t]) => `• ${t}: ${plan[k + j] || '—'}`).join('\n')).join('\n\n') + `\n\nMi primer paso mañana: ${plan.first || '—'}`;
+  $('#plan-copy').onclick = async () => { await copy(planTxt()); toast('Plan copiado'); };
+  $('#plan-print').onclick = () => { const w = open('', '_blank'); w.document.write(`<pre style="font:15px/1.6 Montserrat,sans-serif;white-space:pre-wrap;padding:40px">${esc(planTxt())}</pre>`); w.document.close(); w.print(); };
 })();
