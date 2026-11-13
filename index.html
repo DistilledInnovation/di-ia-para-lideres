@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA para líderes · Curso · Distilled Innovation</title>
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<meta name="description" content="Curso práctico de Distilled Innovation para gerentes y C-levels: qué pueden hacer con IA, cómo mejora su rol y cómo convertirla en valor para la organización.">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" id="menu-btn"><i data-lucide="menu" class="li"></i></button>
+  <span class="tb-title" id="tb-title">IA para líderes</span>
+  <button class="tb-ficha ficha-open" aria-label="Mi ficha de liderazgo" title="Mi ficha de liderazgo"><i data-lucide="clipboard-list" class="li"></i></button>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<aside class="sidebar">
+  <div class="brand"><img class="mono-img" src="assets/brand/monogram-white.png" alt="Distilled Innovation"><div><b>IA para líderes</b><small>Curso · Distilled Innovation</small></div></div>
+  <div class="progress"><div class="track"><div class="fill" id="pfill"></div></div><span id="ptext">0 de 9 módulos completados</span></div>
+  <button class="side-ficha ficha-open" id="ficha-side"><i data-lucide="clipboard-list" class="li"></i><span>Mi ficha de liderazgo</span></button>
+  <nav id="nav">
+    <a href="#inicio"><span class="n"><i data-lucide="house" class="li"></i></span>Inicio</a>
+    <div class="sep"><i class="sd" style="--c:#00FFCC"></i>Ver</div>
+    <a href="#m0" data-mod="m0"><span class="n">0</span>Cómo usar este curso</a>
+    <a href="#m1" data-mod="m1"><span class="n">1</span>Por qué ahora</a>
+    <a href="#m2" data-mod="m2"><span class="n">2</span>Qué puede hacer la IA hoy</a>
+    <div class="sep"><i class="sd" style="--c:#469DE6"></i>Hacer</div>
+    <a href="#m3" data-mod="m3"><span class="n">3</span>Tu rol, aumentado</a>
+    <a href="#m4" data-mod="m4"><span class="n">4</span>Decidir mejor con IA</a>
+    <div class="sep"><i class="sd" style="--c:#FECB28"></i>Liderar</div>
+    <a href="#m5" data-mod="m5"><span class="n">5</span>Lleva a tu equipo</a>
+    <a href="#m6" data-mod="m6"><span class="n">6</span>De la productividad al valor</a>
+    <a href="#m7" data-mod="m7"><span class="n">7</span>Gobernar con criterio</a>
+    <div class="sep"><i class="sd" style="--c:#BCF8FF"></i>Comprometerse</div>
+    <a href="#m8" data-mod="m8"><span class="n">8</span>Tu plan 30 · 60 · 90</a>
+    <a href="#casos"><span class="n"><i data-lucide="briefcase" class="li"></i></span>Casos en la práctica</a>
+    <a href="#kit"><span class="n"><i data-lucide="wrench" class="li"></i></span>Caja de herramientas</a>
+  </nav>
+  <div class="foot">distilledinnovation.co</div>
+</aside>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="inicio">
+  <canvas id="scene-hero"></canvas>
+  <div class="logo"><img src="assets/brand/logo-white.png" alt="Distilled Innovation®"></div>
+  <div class="content">
+    <span class="eyebrow">Curso práctico · Gerentes y C-levels</span>
+    <h1><span class="underline">IA para</span><br><span class="mint">líderes</span></h1>
+    <p>La IA no va a reemplazar a los líderes. Pero los líderes que saben usarla ya están decidiendo más rápido, con mejor información y con equipos que crean más valor. Este curso te muestra qué puedes hacer con ella <b>hoy</b>, en tu propio rol, con ejercicios de 10 minutos.</p>
+    <div class="cta">
+      <a class="btn yellow" href="#m0">Empezar el curso →</a>
+      <a class="btn ghost" href="#m3">Ir a los ejercicios</a>
+    </div>
+    <div class="stats">
+      <div><b>9</b><span>módulos</span></div>
+      <div><b id="nprompts">47</b><span>prompts y agentes</span></div>
+      <div><b>7</b><span>skills de Claude</span></div>
+      <div><b id="ncasos">12</b><span>casos reales</span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" height="90" width="100%"><path d="M0 60 C360 0 720 120 1440 40 V120 H0Z" fill="#BCF8FF" opacity=".35"/><path d="M0 80 C400 30 900 120 1440 70 V120 H0Z" fill="#fff"/></svg>
+</header>
+
+<!-- ================= M0 ================= -->
+<section class="mod" id="m0" data-mod="m0">
+<div class="wrap">
+  <span class="eyebrow">Módulo 0 · 15 minutos</span>
+  <h2>Cómo usar este curso</h2>
+  <p class="lead">Está hecho para líderes con poco tiempo. Cada módulo tiene una idea central, un dato o caso real y un <b>ejercicio de 10 minutos</b> que haces con tu propio trabajo. Al final sales con un plan de 90 días.</p>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card"><div class="ic"><i data-lucide="message-square" class="li"></i></div><h4>Prompts</h4><p>Instrucciones listas para copiar en Claude, ChatGPT, Gemini o Copilot. Completas lo que está entre corchetes y listo.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="bot" class="li"></i></div><h4>Agentes</h4><p>Instrucciones permanentes para crear tu jefe de gabinete, tu comité asesor o el coach de IA de tu equipo.</p></div>
+    <div class="card"><div class="ic"><i data-lucide="puzzle" class="li"></i></div><h4>Skills</h4><p>Métodos empaquetados que Claude usa cuando los necesita. Viven en el <a href="#" data-gh="skills">repositorio de GitHub</a>.</p></div>
+  </div>
+
+  <h3 style="margin-top:44px">Primero: tu ficha de liderazgo</h3>
+  <p>La IA responde mucho mejor cuando conoce tu contexto. Construye tu ficha una vez (5 minutos con el prompt de abajo) y guárdala en <b>"Mi ficha de liderazgo"</b>: el curso la pega sola en cada prompt que la necesita. Se guarda solo en tu navegador.</p>
+
+  <h3 style="margin-top:36px">Tres reglas para todo el curso</h3>
+  <div class="grid g3">
+    <div class="card teal"><h4>La IA propone, tú decides</h4><small style="color:#cfe7ec">Úsala para ampliar opciones y ver lo que no estás viendo. La decisión y la responsabilidad son tuyas.</small></div>
+    <div class="card teal"><h4>Verifica antes de usar</h4><small style="color:#cfe7ec">La IA puede sonar segura y estar equivocada. Revisa cifras, nombres y citas antes de llevarlos a una reunión.</small></div>
+    <div class="card teal"><h4>Cuida la información</h4><small style="color:#cfe7ec">Anonimiza personas y clientes, y usa solo las herramientas aprobadas por tu organización.</small></div>
+  </div>
+
+  <div class="kit"><h3><i data-lucide="sparkles" class="li h"></i>Empieza aquí</h3><div class="prompts" data-ids="ficha-lider,copiloto-lider,reglas-juego"></div>
+  <div class="skill-slot" data-skill="di-lider-copiloto"></div></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="m0">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="mod dark" id="m1" data-mod="m1">
+<div class="wrap">
+  <span class="eyebrow">Módulo 1 · La urgencia</span>
+  <h2>Por qué ahora: la inteligencia se volvió <span class="mint">barata</span></h2>
+  <p class="lead" style="color:#cfe7ec">En dos años, el costo de usar un modelo de IA con capacidad equivalente a la del primer ChatGPT cayó cerca de 280 veces. Cuando algo tan valioso se vuelve tan barato, cambia lo que tu competencia puede hacer, y lo que tu equipo espera de ti.</p>
+
+  <div class="stage" id="stage-cost">
+    <canvas id="scene-cost"></canvas>
+    <div class="hud"><b>Visualización 3D</b><div style="font-size:14px;margin-top:4px">Costo por millón de tokens para un nivel de desempeño equivalente a GPT-3.5</div></div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:-12px">Fuente: Stanford HAI, <a href="https://hai.stanford.edu/ai-index/2025-ai-index-report" target="_blank" rel="noopener">AI Index 2025</a>: de USD 20 (noviembre de 2022) a USD 0,07 (octubre de 2024) por millón de tokens.</p>
+
+  <h3 style="margin-top:40px">Lo que dicen los datos</h3>
+  <div class="grid g3 bigstats">
+    <div class="bigstat"><b>56 %</b><span>más salario promedio en empleos que piden habilidades de IA frente a roles similares que no las piden (25 % un año antes).</span><a href="https://pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html" target="_blank" rel="noopener">PwC · AI Jobs Barometer 2025</a></div>
+    <div class="bigstat"><b>25 %</b><span>de los empleados de primera línea siente que sus líderes les dan suficiente orientación sobre IA.</span><a href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain" target="_blank" rel="noopener">BCG · AI at Work 2025</a></div>
+    <div class="bigstat"><b>CEO</b><span>La supervisión del CEO sobre el gobierno de la IA es uno de los factores más asociados con el impacto en resultados (EBIT).</span><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value" target="_blank" rel="noopener">McKinsey · The state of AI, 2025</a></div>
+    <div class="bigstat"><b>67 % vs 40 %</b><span>de líderes frente a empleados dice estar familiarizado con los agentes de IA.</span><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born" target="_blank" rel="noopener">Microsoft · Work Trend Index 2025</a></div>
+    <div class="bigstat"><b>+40 %</b><span>de calidad en tareas dentro de lo que la IA hace bien, en un experimento con 758 consultores (y peores resultados fuera de esa frontera).</span><a href="https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf" target="_blank" rel="noopener">Harvard Business School y BCG · 2023</a></div>
+    <div class="bigstat"><b>2,8 h</b><span>por semana ahorran en promedio los empleados de BBVA que automatizan tareas con IA, según el banco.</span><a href="https://www.bbva.com/es/innovacion/bbva-amplia-el-acuerdo-con-openai-a-11-000-licencias-de-chatgpt-para-sus-empleados/" target="_blank" rel="noopener">BBVA · 2025</a></div>
+  </div>
+
+  <h3 style="margin-top:44px">Lo que cambia para un líder</h3>
+  <div class="shift"><div class="a">Leer todo para estar informado</div><div class="arr">→</div><div class="b">Preguntar bien y verificar lo que importa</div></div>
+  <div class="shift"><div class="a">Esperar el análisis del equipo para decidir</div><div class="arr">→</div><div class="b">Explorar escenarios tú mismo en minutos, antes de la reunión</div></div>
+  <div class="shift"><div class="a">La experiencia como única fuente de criterio</div><div class="arr">→</div><div class="b">Experiencia más un sparring que te muestra lo que no estás viendo</div></div>
+  <div class="shift"><div class="a">La IA como proyecto del área de tecnología</div><div class="arr">→</div><div class="b">La IA como capacidad de liderazgo que se modela desde arriba</div></div>
+  <div class="callout y" style="color:var(--ink);margin-top:24px"><b>El costo de esperar no es tecnológico, es de aprendizaje.</b> Las herramientas se compran en una semana; el criterio para usarlas bien se construye con práctica. Cada trimestre sin practicar es un trimestre de ventaja para quien sí lo hace.</div>
+
+  <div class="tool" id="diag" style="background:#fff;color:var(--ink)">
+    <span class="tag">Herramienta · Diagnóstico personal</span>
+    <h3>¿Dónde estás tú como líder?</h3>
+    <p class="muted">8 preguntas · 3 minutos. Responde por lo que haces hoy, no por lo que te gustaría hacer.</p>
+    <div id="diag-qs"></div>
+    <div class="result" id="diag-res" hidden>
+      <canvas id="diag-radar" width="340" height="340" style="width:100%;max-width:340px"></canvas>
+      <div><div class="muted" style="font-weight:600">Tu nivel estimado</div><div class="level-badge" id="diag-level"></div><p id="diag-text" style="margin-top:10px"></p><p id="diag-reco" class="callout"></p></div>
+    </div>
+  </div>
+
+  <div class="kit"><h3><i data-lucide="sparkles" class="li h"></i>Ejercicio de 10 minutos</h3><div class="prompts" data-ids="exposicion-rol,brecha-equipo,mensaje-urgencia"></div></div>
+
+  <div class="complete"><button class="btn yellow mark" data-mod="m1">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="mod" id="m2" data-mod="m2">
+<div class="wrap">
+  <span class="eyebrow">Módulo 2 · Las capacidades</span>
+  <h2>Qué puede hacer la IA hoy: <span class="oval">seis capacidades</span></h2>
+  <p class="lead">No necesitas saber cómo funciona por dentro. Necesitas saber qué capacidades te da y dónde se equivoca. Estas seis cubren casi todo lo que hace un directivo.</p>
+
+  <div class="stage tall" id="stage-caps">
+    <canvas id="scene-caps"></canvas>
+    <div class="hud"><b>Visualización 3D interactiva</b><div style="font-size:14px;margin-top:4px">Haz clic en una capacidad</div></div>
+    <div class="panel" id="caps-panel"></div>
+  </div>
+
+  <div class="grid g3 caps" id="caps-grid"></div>
+
+  <h3 style="margin-top:50px">La frontera irregular: dónde ayuda y dónde se equivoca</h3>
+  <p>En un experimento de Harvard Business School con 758 consultores de BCG, quienes usaron IA en tareas <b>dentro</b> de lo que la herramienta hace bien completaron 12,2 % más tareas, 25 % más rápido y con 40 % más calidad. En una tarea <b>fuera</b> de esa frontera, tuvieron 19 puntos porcentuales menos de probabilidad de llegar a la respuesta correcta. La frontera no es una línea recta: hay tareas que parecen difíciles y la IA hace bien, y otras que parecen fáciles y hace mal.</p>
+  <div class="frontier">
+    <div class="fr in"><h4><i data-lucide="circle-check" class="li h"></i>Dentro de la frontera (delega con revisión)</h4><ul><li>Resumir y estructurar información extensa</li><li>Generar opciones, borradores y alternativas</li><li>Redactar y adaptar mensajes por audiencia</li><li>Encontrar patrones en datos que tú le das</li><li>Preparar preguntas, objeciones y escenarios</li></ul></div>
+    <div class="fr out"><h4><i data-lucide="triangle-alert" class="li h"></i>Fuera o en el borde (tú haces la parte crítica)</h4><ul><li>Datos muy recientes o específicos que no le diste</li><li>Cálculos críticos sin mostrar el procedimiento</li><li>Citas, nombres y cifras "de memoria"</li><li>Juicios sobre personas y decisiones éticas</li><li>Lo que depende de contexto político interno</li></ul></div>
+  </div>
+  <p class="muted" style="font-size:13px">Fuente: Dell'Acqua y otros (2023), <a href="https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf" target="_blank" rel="noopener"><i>Navigating the Jagged Technological Frontier</i></a>, Harvard Business School Working Paper 24-013.</p>
+
+  <div class="kit"><h3><i data-lucide="sparkles" class="li h"></i>Prueba cada capacidad (10 minutos cada una)</h3><div class="prompts" data-ids="cap-investigar,cap-analizar,cap-comunicar,cap-pensar,cap-automatizar,cap-crear,frontera-prueba"></div>
+  <p>Plantilla: <a href="#" data-gh="plantillas/03-mapa-de-capacidades.md">Mapa de capacidades</a> · <a href="plantillas/canvas-imprimibles.html" target="_blank">Canvas imprimible</a></p></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="m2">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="mod tint" id="m3" data-mod="m3">
+<div class="wrap">
+  <span class="eyebrow">Módulo 3 · Tu rol</span>
+  <h2>Tu rol, <span class="oval">aumentado</span></h2>
+  <p class="lead">La primera ganancia es personal: menos tiempo en lo que la IA hace bien y más tiempo en lo que solo tú puedes hacer. Empieza por medir en qué se te va la semana.</p>
+
+  <div class="tool" id="week">
+    <span class="tag">Herramienta · Auditoría de mi semana</span>
+    <h3>¿Cuántas horas podrías reinvertir?</h3>
+    <p class="muted">Mueve cada barra según tu última semana. El porcentaje que la IA podría acelerar es un <b>supuesto de partida</b> para el ejercicio, no un dato: ajústalo a tu realidad.</p>
+    <div class="week-grid" id="week-rows"></div>
+    <div class="week-out">
+      <canvas id="week-chart" width="560" height="260"></canvas>
+      <div class="week-sum"><div><span>Horas de la semana</span><b id="week-total">0</b></div><div><span>Horas que podrías liberar</span><b id="week-free" class="mint-num">0</b></div><div><span>Al año (46 semanas)</span><b id="week-year">0</b></div><button class="btn primary sm" id="week-copy">Copiar mi auditoría con el prompt</button></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:44px">Ocho situaciones de tu semana, ocho ejercicios in situ</h3>
+  <p>Elige una situación que tengas esta semana, activa el temporizador de 10 minutos y hazla con IA ahora mismo.</p>
+  <div class="grid g2 drills" id="drills"></div>
+
+  <div class="kit"><h3><i data-lucide="bot" class="li h"></i>Tu jefe de gabinete</h3><div class="prompts" data-ids="jefe-gabinete,auditoria-semana"></div>
+  <div class="skill-slot" data-skill="di-lider-briefing"></div><div class="skill-slot" data-skill="di-lider-personas"></div>
+  <p>Plantilla: <a href="#" data-gh="plantillas/02-auditoria-de-mi-semana.md">Auditoría de mi semana</a></p></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="m3">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="mod" id="m4" data-mod="m4">
+<div class="wrap">
+  <span class="eyebrow">Módulo 4 · Decidir</span>
+  <h2>Decidir mejor con IA</h2>
+  <p class="lead">El mayor valor de la IA para un directivo no es escribir más rápido: es <b>pensar mejor antes de decidir</b>. Usada como sparring, te muestra los supuestos frágiles, las opciones que no viste y el argumento del otro lado.</p>
+
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card"><div class="ic"><i data-lucide="skull" class="li"></i></div><h4>Pre-mortem</h4><p>Imagina que la decisión fracasó y explica por qué. Saca a la luz riesgos que nadie se atreve a decir.</p><small><b>Úsalo cuando:</b> todos están entusiasmados.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="swords" class="li"></i></div><h4>Abogado del diablo</h4><p>El mejor argumento en contra, no un hombre de paja, y el supuesto más frágil.</p><small><b>Úsalo cuando:</b> el consenso llegó demasiado rápido.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="git-branch" class="li"></i></div><h4>Escenarios</h4><p>Dos incertidumbres, tres futuros posibles y la opción que funciona razonablemente bien en todos.</p><small><b>Úsalo cuando:</b> dependes de lo que no controlas.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="scale" class="li"></i></div><h4>Steelman</h4><p>La mejor versión del argumento de tu contraparte, y los intereses legítimos que hay detrás.</p><small><b>Úsalo cuando:</b> vas a negociar o tienes un desacuerdo.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="table" class="li"></i></div><h4>Matriz ponderada</h4><p>Criterios explícitos, pesos y un análisis de sensibilidad: ¿cambia el ganador si muevo un peso?</p><small><b>Úsalo cuando:</b> hay varias opciones y criterios en conflicto.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="users" class="li"></i></div><h4>Comité asesor virtual</h4><p>Cuatro voces (CFO, cliente, personas, escéptico) y un resumen con lo que falta para decidir.</p><small><b>Úsalo cuando:</b> la decisión es de alto impacto.</small></div>
+  </div>
+  <div class="callout y"><b>Atención al sesgo de confirmación con IA.</b> Si le pides "dame razones para hacer X", te las dará. Pide siempre el argumento en contra, el supuesto más frágil y la evidencia que te haría cambiar de opinión.</div>
+
+  <div class="kit"><h3><i data-lucide="sparkles" class="li h"></i>Ejercicio: lleva una decisión real de esta semana</h3><div class="prompts" data-ids="pre-mortem,abogado-diablo,escenarios,steelman,matriz-decision,comite-asesor"></div>
+  <div class="skill-slot" data-skill="di-lider-decision"></div>
+  <p>Plantilla: <a href="#" data-gh="plantillas/04-pre-mortem.md">Pre-mortem</a> · <a href="plantillas/canvas-imprimibles.html" target="_blank">Canvas imprimible</a></p></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="m4">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="mod tint" id="m5" data-mod="m5">
+<div class="wrap">
+  <span class="eyebrow">Módulo 5 · Tu equipo</span>
+  <h2>Lleva a tu equipo contigo</h2>
+  <p class="lead">Las licencias se compran; la adopción se lidera. Lo que más mueve a un equipo es ver a su líder usando la IA, tener permiso para experimentar, formación práctica y casos del trabajo real.</p>
+
+  <div class="levers" id="levers">
+    <div class="lever" style="--c:#00FFCC"><b>1</b><h4>Ejemplo visible</h4><p>Usa la IA en público: comparte tus prompts y lo que aprendiste.</p></div>
+    <div class="lever" style="--c:#469DE6"><b>2</b><h4>Permiso y reglas</h4><p>Qué se puede, qué no y con qué herramientas, en una página.</p></div>
+    <div class="lever" style="--c:#FECB28"><b>3</b><h4>Formación práctica</h4><p>BCG asocia 5 horas o más de formación con más uso regular.</p></div>
+    <div class="lever" style="--c:#BCF8FF"><b>4</b><h4>Casos reales</h4><p>Tareas que el equipo hace cada semana, no demostraciones.</p></div>
+    <div class="lever" style="--c:#0F3B49"><b>5</b><h4>Medir y celebrar</h4><p>Adopción, valor y riesgo en 5 minutos por semana.</p></div>
+  </div>
+
+  <div class="tool" id="uc">
+    <span class="tag">Herramienta · Casos de uso del equipo</span>
+    <h3>Prioriza por valor y factibilidad</h3>
+    <div class="row">
+      <div style="grid-column:1/-1"><label>Caso de uso</label><input type="text" id="uc-name" placeholder="Ej.: resumen semanal de ventas por región"></div>
+      <div><label>Valor</label><div class="range"><input type="range" min="1" max="5" step="0.5" value="3" id="uc-v"><b id="uc-vv">3</b></div></div>
+      <div><label>Factibilidad</label><div class="range"><input type="range" min="1" max="5" step="0.5" value="3" id="uc-f"><b id="uc-fv">3</b></div></div>
+    </div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary sm" id="uc-add">Agregar caso</button><button class="btn line sm" id="uc-export">Copiar tabla</button><button class="btn line sm" id="uc-clear">Limpiar</button></div>
+    <div style="display:grid;grid-template-columns:22px 1fr;gap:6px;margin-top:6px">
+      <div class="axis-y" style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center">Valor →</div>
+      <div><div class="matrix" id="uc-m"><div class="q tl">Apuesta</div><div class="q tr">Ganador rápido</div><div class="q bl">Descartar</div><div class="q br">Mejora menor</div></div><div class="axis-x">Factibilidad →</div></div>
+    </div>
+    <ul class="list-items" id="uc-list"></ul>
+  </div>
+
+  <h3 style="margin-top:40px">Plan de adopción en 90 días</h3>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Bloque</th><th>Tú como líder</th><th>Formación</th><th>Casos de uso</th><th>Reglas</th></tr>
+    <tr><td><b>Días 1–30</b></td><td>Usa la IA en público y comparte tus prompts</td><td>Sesión práctica de 60 minutos</td><td>3 ganadores rápidos</td><td>Política en una página</td></tr>
+    <tr><td><b>Días 31–60</b></td><td>Revisa avances cada 2 semanas</td><td>2 sesiones con tareas reales</td><td>Medir y ajustar</td><td>Revisar incidentes</td></tr>
+    <tr><td><b>Días 61–90</b></td><td>Decide qué escalar</td><td>Formar coaches internos</td><td>Escalar 1 o 2 casos</td><td>Actualizar la política</td></tr>
+  </table></div>
+
+  <div class="rel-cases" data-cases="shopify,moderna,bbva,summa" data-title="Así lo hicieron otros líderes"></div>
+
+  <div class="kit"><h3><i data-lucide="sparkles" class="li h"></i>Trabaja con tu equipo</h3><div class="prompts" data-ids="casos-uso-equipo,plan-adopcion,mensaje-equipo,sesion-practica,medir-adopcion,coach-adopcion"></div>
+  <div class="skill-slot" data-skill="di-lider-adopcion"></div>
+  <p>Plantilla: <a href="#" data-gh="plantillas/05-casos-de-uso-del-equipo.md">Casos de uso del equipo</a> · Herramienta: <a href="herramientas/tablero-adopcion-ia.xlsx" download>Tablero de adopción (Excel)</a></p></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="m5">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="mod dark" id="m6" data-mod="m6">
+<div class="wrap">
+  <span class="eyebrow">Módulo 6 · El valor</span>
+  <h2>De la productividad <span class="mint">al valor</span></h2>
+  <p class="lead" style="color:#cfe7ec">Ahorrar horas es el primer peldaño, no la meta. La IA crea valor de verdad cuando cambia la calidad de las decisiones, permite ofertas nuevas o transforma el modelo de negocio. Tu trabajo es subir la escalera.</p>
+
+  <div class="stage tall" id="stage-ladder">
+    <canvas id="scene-ladder"></canvas>
+    <div class="hud"><b>Visualización 3D</b><div style="font-size:14px;margin-top:4px">La escalera de valor de la IA</div></div>
+    <div class="ctrls" id="ladder-ctrls"></div>
+    <div class="panel" id="ladder-panel"></div>
+  </div>
+
+  <h3 style="margin-top:40px">Crear, entregar y capturar valor</h3>
+  <div class="grid g3">
+    <div class="card"><div class="ic"><i data-lucide="lightbulb" class="li"></i></div><h4>Crear valor</h4><small>¿Qué necesidad del cliente podemos resolver mejor o de una forma nueva con IA?</small></div>
+    <div class="card"><div class="ic"><i data-lucide="truck" class="li"></i></div><h4>Entregar valor</h4><small>¿Qué cambia en canales, procesos y experiencia? ¿Dónde llega antes y mejor?</small></div>
+    <div class="card"><div class="ic"><i data-lucide="circle-dollar-sign" class="li"></i></div><h4>Capturar valor</h4><small>¿Cómo cambian el precio, el margen y el costo de servir? ¿Qué se vuelve abundante y baja de precio?</small></div>
+  </div>
+  <p class="muted" style="font-size:13px;margin-top:10px">Lógica de modelo de negocio de David J. Teece (2010). Para llevar la innovación a un método completo, mira el curso <a href="https://distilledinnovation.github.io/di-gestion-innovacion-ia/" target="_blank" rel="noopener">Gestión de la innovación con IA</a>.</p>
+
+  <div class="rel-cases" data-cases="bancolombia,madera,magalu" data-title="Valor en la práctica"></div>
+
+  <div class="kit"><h3><i data-lucide="sparkles" class="li h"></i>Ejercicio: ubica tus oportunidades en la escalera</h3><div class="prompts" data-ids="escalera-valor,valor-crear-capturar,business-case-ia,nueva-oferta,estratega-valor"></div>
+  <div class="skill-slot" data-skill="di-lider-valor"></div>
+  <p>Plantilla: <a href="#" data-gh="plantillas/06-business-case-ia.md">Business case de IA en una página</a></p></div>
+
+  <div class="complete"><button class="btn yellow mark" data-mod="m6">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= M7 ================= -->
+<section class="mod" id="m7" data-mod="m7">
+<div class="wrap">
+  <span class="eyebrow">Módulo 7 · El gobierno</span>
+  <h2>Gobernar con <span class="oval">criterio</span></h2>
+  <p class="lead">Gobernar la IA no es prohibirla: es dar reglas claras para que la gente avance rápido sin exponer a la organización. Los controles deben ser proporcionales al riesgo.</p>
+
+  <div class="grid g3 risks">
+    <div class="card"><div class="ic"><i data-lucide="message-circle-warning" class="li"></i></div><h4>Errores que suenan seguros</h4><small>Cifras, citas o nombres inventados. <b>Control:</b> verificar antes de usar.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="lock" class="li"></i></div><h4>Datos sensibles</h4><small>Información de clientes, personas o estrategia en herramientas no aprobadas. <b>Control:</b> política y anonimización.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="user-round-x" class="li"></i></div><h4>Clientes sin salida humana</h4><small>Automatizar la atención sin acceso a una persona. <b>Control:</b> siempre una salida clara.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="megaphone" class="li"></i></div><h4>Mensajes que asustan</h4><small>Anunciar "IA primero" sin contexto. <b>Control:</b> explicar qué cambia y qué no para cada persona.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="chart-no-axes-column" class="li"></i></div><h4>Medir solo costo</h4><small>Ahorros que destruyen calidad o confianza. <b>Control:</b> criterio de fracaso con calidad y cliente.</small></div>
+    <div class="card"><div class="ic"><i data-lucide="link" class="li"></i></div><h4>Dependencia de un proveedor</h4><small>Procesos atados a una sola herramienta. <b>Control:</b> instrucciones y datos portables.</small></div>
+  </div>
+
+  <div class="tool" id="pol">
+    <span class="tag">Herramienta · Política de IA en una página</span>
+    <h3>Arma el primer acuerdo de tu equipo</h3>
+    <div class="row">
+      <div><label>Organización o área</label><input type="text" id="pol-org" placeholder="Ej.: Dirección comercial"></div>
+      <div><label>Herramientas aprobadas</label><input type="text" id="pol-tools" placeholder="Ej.: Claude Team, Copilot"></div>
+    </div>
+    <label>Información que nunca se ingresa</label>
+    <div class="checks" id="pol-data"></div>
+    <label>Usos recomendados</label>
+    <div class="checks" id="pol-uses"></div>
+    <div class="row"><div><label>Responsable de la política</label><input type="text" id="pol-owner" placeholder="Ej.: Gerencia de riesgos"></div><div><label>Revisión cada</label><select id="pol-rev"><option>3 meses</option><option selected>6 meses</option><option>12 meses</option></select></div></div>
+    <pre class="out" id="pol-out"></pre>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary sm" id="pol-copy">Copiar política</button><span class="muted" style="font-size:13px;align-self:center">Valídala con el área legal antes de publicarla.</span></div>
+  </div>
+
+  <div class="rel-cases" data-cases="klarna,duolingo,rappi" data-title="Lecciones cuando salió mal"></div>
+
+  <div class="kit"><h3><i data-lucide="sparkles" class="li h"></i>Trabaja con IA</h3><div class="prompts" data-ids="politica-ia,riesgos-caso,verificar-respuesta,anonimizar,revisor-riesgos"></div>
+  <div class="skill-slot" data-skill="di-lider-gobierno"></div>
+  <p>Plantilla: <a href="#" data-gh="plantillas/07-politica-ia-una-pagina.md">Política de IA en una página</a></p></div>
+
+  <div class="complete"><button class="btn primary mark" data-mod="m7">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= M8 ================= -->
+<section class="mod dark" id="m8" data-mod="m8">
+<div class="wrap">
+  <img class="m8-logo" src="assets/brand/logo-white.png" alt="Distilled Innovation®">
+  <span class="eyebrow">Módulo 8 · Tu compromiso</span>
+  <h2>Tu plan <span class="mint">30 · 60 · 90</span></h2>
+  <p class="lead" style="color:#cfe7ec">Lo que no se convierte en hábito se olvida. Sal de este curso con tres compromisos por periodo: un hábito personal, una acción con tu equipo y un caso de uso de valor.</p>
+
+  <div class="tool" id="plan" style="background:#fff;color:var(--ink)">
+    <span class="tag">Herramienta · Plan 30 · 60 · 90</span>
+    <h3>Escribe tus compromisos</h3>
+    <div class="plan-grid" id="plan-grid"></div>
+    <label>Mi primer paso mañana</label><input type="text" id="plan-first" placeholder="Ej.: preparar mi comité del martes con el prompt de preparación de reuniones">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary sm" id="plan-copy">Copiar mi plan</button><button class="btn line sm" id="plan-print">Imprimir</button></div>
+  </div>
+
+  <div class="kit"><h3><i data-lucide="sparkles" class="li h"></i>Para sostenerlo</h3><div class="prompts" data-ids="plan-30-60-90,habito-diario,estrategia-junta"></div></div>
+
+  <h3 style="margin-top:46px">Distilled Innovation te acompaña</h3>
+  <p style="color:#cfe7ec">La IA puso al alcance de todos herramientas muy poderosas. Lo que no se descarga es el criterio para usarlas en tu contexto. Acompañamos a equipos directivos a convertir la IA en capacidad y en valor.</p>
+  <div class="proof" id="m8-proof"></div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="svc"><span class="lvl">Equipos directivos</span><h4>Liderazgo con datos e IA</h4><p style="font-size:14px">Programas aplicados con casos y decisiones de tu propio negocio: prospectiva, pensamiento sistémico, datos y herramientas de IA.</p><div class="meta">Caso: <a href="#caso-argos">Argos</a></div></div>
+    <div class="svc"><span class="lvl">Equipos y mandos medios</span><h4>Formación práctica con IA</h4><p style="font-size:14px">Formación experiencial con un método común y IA aplicada a tareas reales, con medición de aprendizaje.</p><div class="meta">Caso: <a href="#caso-summa">SUMMA</a></div></div>
+    <div class="svc"><span class="lvl">Organización</span><h4>Agentes, skills y gobierno de IA</h4><p style="font-size:14px">Llevamos tus métodos a agentes y skills conectados a tus herramientas, con política y reglas de uso.</p><div class="meta">Plataforma y laboratorio DI Labs</div></div>
+  </div>
+  <div class="card" style="margin-top:30px;border:2px solid var(--yellow);display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px"><h3 style="margin:0 0 6px">¿Por dónde empezamos con tu equipo directivo?</h3><p style="margin:0" class="muted">Haz el diagnóstico del módulo 1 y conversemos sobre el resultado.</p></div>
+    <a class="btn yellow" href="mailto:contacto@distilledinnovation.co?subject=IA%20para%20l%C3%ADderes">Escribir a Distilled</a>
+    <a class="btn ghost" href="https://distilledinnovation.co" target="_blank" rel="noopener">distilledinnovation.co</a>
+  </div>
+
+  <div class="complete"><button class="btn yellow mark" data-mod="m8">Marcar módulo como completado ✓</button></div>
+</div>
+</section>
+
+<!-- ================= CASOS ================= -->
+<section class="mod tint" id="casos">
+<div class="wrap">
+  <span class="eyebrow">Casos</span>
+  <h2>Lo que hicieron otros <span class="oval">líderes</span></h2>
+  <p class="lead">Pocos casos, elegidos para mostrar qué hace el liderazgo con la IA: poner el ejemplo, escalar la capacidad, convertirla en valor y aprender de lo que salió mal. Cada uno explica qué se hizo, qué práctica del curso sustenta y con qué evidencia.</p>
+  <div id="case-groups"></div>
+  <p class="muted" style="font-size:13px;margin-top:30px">Casos de Distilled: registro de casos de éxito de cada proyecto. Casos públicos: fuentes enlazadas; la mayoría de las cifras las reporta la propia empresa o la prensa. Revisado en noviembre de 2026.</p>
+</div>
+</section>
+
+<!-- ================= KIT ================= -->
+<section class="mod" id="kit">
+<div class="wrap">
+  <span class="eyebrow">Caja de herramientas</span>
+  <h2>Todo el kit en un solo lugar</h2>
+  <p class="lead">Busca cualquier prompt o agente, instala las skills desde GitHub y descarga las plantillas.</p>
+  <h3 style="margin-top:30px"><i data-lucide="puzzle" class="li h"></i>Skills de Claude</h3>
+  <div class="callout"><b>Instalación:</b> descarga el repositorio, ejecuta <code>scripts/empaquetar-skills.sh</code> para generar los .zip y súbelos en Claude → Configuración → Capacidades → Skills. En Claude Code, instala el repositorio como plugin o copia la carpeta de la skill en <code>~/.claude/skills/</code>. En GPTs o Gems, pega el contenido del <code>SKILL.md</code> (sin el encabezado entre <code>---</code>) en Instrucciones.</div>
+  <div id="skills-all"></div>
+  <h3 style="margin-top:40px"><i data-lucide="message-square" class="li h"></i>Sistema de prompts</h3>
+  <input class="search" id="kit-search" placeholder="Buscar prompts y agentes… (ej.: reunión, decisión, equipo)">
+  <div class="filters" id="kit-filters"></div>
+  <div id="kit-list"></div>
+  <h3 style="margin-top:40px"><i data-lucide="file-text" class="li h"></i>Plantillas y herramientas</h3>
+  <div class="grid g3 files" id="kit-files"></div>
+</div>
+</section>
+
+<footer class="site">
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div><img class="foot-logo" src="assets/brand/logo-white.png" alt="Distilled Innovation®"><br>Tus aliados estratégicos para el crecimiento sostenible de tus negocios.<br>Fuentes: Stanford HAI (AI Index 2025); PwC (AI Jobs Barometer 2025); BCG (AI at Work 2025); McKinsey (The state of AI, 2025); Microsoft (Work Trend Index 2025); Dell'Acqua y otros (HBS, 2023); Teece (2010).</div>
+    <div><a href="https://distilledinnovation.co">distilledinnovation.co</a> · <a href="#" data-gh="">GitHub</a></div>
+  </div>
+</footer>
+</main>
+
+<div class="drawer" id="drawer">
+  <header><b>Mi ficha de liderazgo</b><button id="drawer-x" aria-label="Cerrar">×</button></header>
+  <div class="in">
+    <p style="font-size:14px">Pega aquí tu ficha (o constrúyela con el prompt del módulo 0). Se guarda solo en este navegador y se inserta automáticamente al copiar prompts que la piden.</p>
+    <textarea id="ficha-txt"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary sm" id="ficha-save">Guardar</button><button class="btn line sm" id="ficha-tpl">Usar plantilla</button><button class="btn line sm" id="ficha-del">Borrar</button></div>
+    <div class="callout y" style="font-size:13px">Anonimiza: sin nombres de clientes, cifras sensibles ni datos personales.</div>
+  </div>
+</div>
+<div class="timer" id="timer" hidden><span id="timer-t">10:00</span><button id="timer-x" aria-label="Detener temporizador"><i data-lucide="x" class="li"></i></button></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/prompts.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/casos.js"></script>
+<script src="assets/app.js"></script>
+<script type="module" src="assets/scenes.js"></script>
+</body>
+</html>

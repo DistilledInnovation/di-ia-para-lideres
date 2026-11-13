@@ -348,7 +348,7 @@ Lo que quiero delegar o hacer mejor:`;
   const PR = [['habito', 'Hábito personal'], ['equipo', 'Acción con mi equipo'], ['valor', 'Caso de uso de valor (y métrica)']];
   const PC = ['30 días', '60 días', '90 días'];
   const plan = store.get('plan', {});
-  $('#plan-grid').innerHTML = `<div></div>${PC.map(c => `<div class="pg-h">${c}</div>`).join('')}` + PR.map(([k, t]) => `<div class="pg-r">${t}</div>${PC.map((c, j) => `<textarea data-k="${k}${j}" rows="3" aria-label="${t}, ${c}" placeholder="${j === 0 && k === 'habito' ? 'Ej.: 10 minutos de IA cada mañana para preparar el día' : ''}">${esc(plan[k + j] || '')}</textarea>`).join('')}`).join('');
+  $('#plan-grid').innerHTML = `<div></div>${PC.map(c => `<div class="pg-h">${c}</div>`).join('')}` + PR.map(([k, t]) => `<div class="pg-r">${t}</div>${PC.map((c, j) => `<textarea data-k="${k}${j}" rows="3" aria-label="${t}, ${c}" placeholder="A ${c}${j === 0 && k === 'habito' ? ' · ej.: 10 minutos de IA cada mañana para preparar el día' : ''}">${esc(plan[k + j] || '')}</textarea>`).join('')}`).join('');
   $('#plan-first').value = plan.first || '';
   $('#plan').addEventListener('input', e => { if (e.target.dataset.k) plan[e.target.dataset.k] = e.target.value; if (e.target.id === 'plan-first') plan.first = e.target.value; store.set('plan', plan); });
   const planTxt = () => `MI PLAN 30 · 60 · 90 PARA LIDERAR CON IA\n\n` + PC.map((c, j) => `${c.toUpperCase()}\n` + PR.map(([k, t]) => `• ${t}: ${plan[k + j] || '—'}`).join('\n')).join('\n\n') + `\n\nMi primer paso mañana: ${plan.first || '—'}`;
