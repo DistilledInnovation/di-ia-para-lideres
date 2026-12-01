@@ -9,7 +9,10 @@
   const icons = () => window.lucide && window.lucide.createIcons();
   window.DI_ICONS = icons;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('di.' + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem('di.' + k, JSON.stringify(v)) };
+  /* IA para líderes: claves propias; solo migra las que no compartía con el otro curso */
+  const PFX = 'dil.';
+  ['plan', 'pol', 'week', 'uc'].forEach(k => { try { if (localStorage.getItem(PFX + k) == null && localStorage.getItem('di.' + k) != null) localStorage.setItem(PFX + k, localStorage.getItem('di.' + k)); } catch {} });
+  const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(PFX + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem(PFX + k, JSON.stringify(v)) };
 
   /* ---------- Datos compartidos con scenes.js ---------- */
   window.DI_CAPS = [
